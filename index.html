@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorein Beauty | Korean Skincare in Pakistan</title>
+<meta name="description" content="Sorein Beauty: authentic Korean skincare in Pakistan. Shop Dr. Althea, Anua, Arencia and Medicube. Order on Instagram @soreinbeauty.">
+<meta property="og:title" content="Sorein Beauty | Korean Skincare">
+<meta property="og:description" content="Authentic Korean skincare, delivered across Pakistan.">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf9f1;--card:#fff;--ink:#3a1e12;--brown:#5c2e1a;--soft:#efe4d4;--muted:#7a6153}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:rgba(253,249,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft)}
+nav{max-width:1180px;margin:auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 22px/1 "Cormorant Garamond",serif;letter-spacing:.04em}
+nav .brand img{width:44px;height:44px;border-radius:50%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--brown);color:#fff;text-decoration:none;font-weight:500;border:0}
+.btn.ghost{background:transparent;color:var(--brown);border:1.5px solid var(--brown)}
+.btn:focus-visible{outline:3px solid #c9a27e;outline-offset:2px}
+.hero{background:var(--soft)}
+.hero div{max-width:1180px;margin:auto;padding:48px 18px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font:600 clamp(36px,6vw,58px)/1.05 "Cormorant Garamond",serif;margin:0 0 14px;color:var(--brown)}
+.hero p{font-size:18px;max-width:34em;margin:0 0 24px;color:var(--muted)}
+.hero img{width:100%;max-width:380px;justify-self:center;border-radius:50%;box-shadow:0 20px 50px rgba(92,46,26,.15)}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+main{max-width:1180px;margin:auto;padding:48px 18px}
+h2{font:600 36px/1.1 "Cormorant Garamond",serif;color:var(--brown);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(92,46,26,.07)}
+.card .pic{aspect-ratio:1;background:#f6f1ea;display:flex;align-items:center;justify-content:center}
+.card .pic img{width:100%;height:100%;object-fit:contain}
+.card .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.brandname{font-size:13px;color:var(--muted)}
+.card h3{font:600 22px/1.15 "Cormorant Garamond",serif;margin:0}
+.card p{margin:0;font-size:15px;color:var(--muted);flex:1}
+.price{font-size:20px;font-weight:500;color:var(--brown)}
+.how{background:var(--brown);color:#fdf9f1}
+.how div{max-width:1180px;margin:auto;padding:44px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.how h2{color:#fdf9f1}
+.how b{display:block;font:600 22px/1.2 "Cormorant Garamond",serif;margin-bottom:4px}
+footer{text-align:center;padding:28px 18px;color:var(--muted);font-size:14px}
+@media(max-width:700px){.hero div{grid-template-columns:1fr;padding:32px 18px;text-align:center}.hero .row{justify-content:center}.hero img{max-width:240px;order:-1}.hero p{margin-inline:auto}nav .btn{padding:0 14px}}
+</style>
+</head>
+<body>
+<header><nav>
+  <a class="brand" href="#"><img src="logo.png" alt="">Sorein Beauty</a>
+  <a class="btn" id="navOrder" href="https://ig.me/m/soreinbeauty">Order now</a>
+</nav></header>
+
+<section class="hero"><div>
+  <div style="padding:0;display:block">
+    <h1>Korean skincare, delivered across Pakistan</h1>
+    <p>Authentic best-sellers from Dr. Althea, Anua, Arencia and Medicube. Pick your product and message us to order.</p>
+    <div class="row">
+      <a class="btn" href="#shop">Shop products</a>
+      <a class="btn ghost" href="https://instagram.com/soreinbeauty">@soreinbeauty</a>
+    </div>
+  </div>
+  <img src="logo.png" alt="Sorein Beauty, Korean Skincare logo">
+</div></section>
+
+<main id="shop">
+  <h2>Our products</h2>
+  <p class="sub">Prices in PKR. Tap Order to message us with the product name.</p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="how"><div>
+  <div><h2>How to order</h2></div>
+  <div style="padding:0;display:block"><b>1. Choose</b>Browse the products and tap Order.</div>
+  <div style="padding:0;display:block"><b>2. Message</b>Your message opens with the product name filled in.</div>
+  <div style="padding:0;display:block"><b>3. Receive</b>Share your address and we deliver to your door.</div>
+</div></section>
+
+<footer>
+  &copy; <span id="yr"></span> Sorein Beauty &middot; <a href="https://instagram.com/soreinbeauty">Instagram @soreinbeauty</a>
+</footer>
+
+<script>
+{
+  // Put your WhatsApp number here (country code, no + or 0), e.g. "923001234567".
+  // While empty, Order buttons open Instagram DMs instead.
+  const WHATSAPP = "";
+
+  const products = [
+    {brand:"Dr. Althea", name:"345 Relief Cream 50ml", price:5499,
+     desc:"Soothing, barrier-repair gel-cream for sensitive and acne-prone skin.",
+     img:"https://www.dodoskin.com/cdn/shop/files/4_b3f7161a-9bdb-4e95-b5bc-585fe024b012.jpg?v=1734494812&width=800"},
+    {brand:"Arencia", name:"Rice Mucin Cleanser 120g", price:4299,
+     desc:"Gentle rice mochi cleanser that leaves skin soft, never tight.",
+     img:"https://lilabeauty.com.au/cdn/shop/files/buy-arencia-rice-mucin-cleanser-120g-at-lila-beauty-korean-and-japanese-beauty-skin-care-466358_800x.jpg?v=1740949558"},
+    {brand:"Anua", name:"PDRN Hyaluronic Acid Capsule 100 Serum 30ml", price:5999,
+     desc:"Deep-hydrating serum with PDRN and hyaluronic acid for plump, glowing skin.",
+     img:"https://www.dodoskin.com/cdn/shop/files/Anua_PDRN_Hyaluronic_Acid_Capsule_100_Serum_30ml-1_b4d9c7da-ff4e-4817-91cb-c492a913cb7d.jpg?v=1737429632&width=800"},
+    {brand:"Anua", name:"Heartleaf 77% Soothing Toner 250ml", price:4999,
+     desc:"Best-selling calming toner that soothes redness and balances oily skin.",
+     img:"https://www.dodoskin.com/cdn/shop/files/136.jpg?v=1776048502&width=800"},
+    {brand:"Medicube", name:"Collagen Night Wrapping Mask 75ml", price:5799,
+     desc:"Overnight peel-off collagen mask for firmer, bouncy skin by morning.",
+     img:"https://medicube.us/cdn/shop/files/00_6d878aff-381d-4cd6-b9e1-d8b924225025.jpg?v=1766713832&width=800"}
+  ];
+
+  const orderLink = p => {
+    const msg = encodeURIComponent(`Hi Sorein Beauty, I want to order ${p ? p.brand + " " + p.name : "a product"}`);
+    return WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${msg}` : "https://ig.me/m/soreinbeauty";
+  };
+  const label = WHATSAPP ? "Order on WhatsApp" : "Order on Instagram";
+
+  document.getElementById("grid").innerHTML = products.map(p => `
+    <article class="card">
+      <div class="pic"><img src="${p.img}" alt="${p.brand} ${p.name}" loading="lazy" referrerpolicy="no-referrer"></div>
+      <div class="body">
+        <span class="brandname">${p.brand}</span>
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <span class="price">Rs ${p.price.toLocaleString("en-PK")}</span>
+        <a class="btn" href="${orderLink(p)}" target="_blank" rel="noopener">${label}</a>
+      </div>
+    </article>`).join("");
+  document.getElementById("navOrder").href = orderLink();
+  document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
