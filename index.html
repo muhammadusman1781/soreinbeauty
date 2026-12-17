@@ -346,7 +346,7 @@ footer a{color:var(--bg)}
     {id:"biodance-bio-collagen-real-deep-mask", brand:"Biodance", name:"Bio-Collagen Real Deep Mask (1 sheet)", type:"Mask", price:1150, tag:"Viral",
      desc:"The viral hydrogel sheet mask. Wear it overnight and it turns clear as skin drinks in the collagen, for plump, glassy skin by morning.",
      pts:["Hydrogel sheet that melts into the skin","Deep overnight hydration","Wake up to plump, glass-skin glow"],
-     img:"https://www.dodoskin.com/cdn/shop/files/34640da6d40954b623c71aaa835ef616.jpg?v=1754619553&width=900"}
+     pad:true, img:"https://img.karkkainen.com/images/e_trim:4/c_pad%2Cf_auto%2Ch_900%2Cq_auto%2Cw_900/v1/tuotekuvat/8809937361718_1/biodance-bio-collagen-real-deep-mask-34g-hydrogel-mask.jpg"}
   ];
 
   const $ = s => document.querySelector(s);
@@ -389,7 +389,7 @@ footer a{color:var(--bg)}
       <article class="card rv" id="${p.id}" style="transition-delay:${i*.08}s">
         <span class="tag">${p.tag}</span>
         <div class="pic" data-open="${p.id}" role="button" tabindex="0" aria-label="View ${p.brand} ${p.name}">
-          <img src="${p.img}" alt="${p.brand} ${p.name}" loading="lazy" referrerpolicy="no-referrer">
+          <img src="${p.img}" alt="${p.brand} ${p.name}" loading="lazy" referrerpolicy="no-referrer"${p.pad?' style="padding:16%"':''}>
           <span class="quick">Quick view</span>
         </div>
         <div class="body">
@@ -421,7 +421,7 @@ footer a{color:var(--bg)}
   const modal=$("#modal");
   const open = id => {
     const p=products.find(x=>x.id===id); if(!p) return;
-    $("#mImg").src=p.img; $("#mImg").alt=p.brand+" "+p.name; $("#mImg").referrerPolicy="no-referrer";
+    $("#mImg").src=p.img; $("#mImg").alt=p.brand+" "+p.name; $("#mImg").referrerPolicy="no-referrer"; $("#mImg").style.padding=p.pad?"14%":"";
     $("#mBrand").textContent=p.brand+" · "+p.type;
     $("#mTitle").textContent=p.name;
     $("#mPrice").innerHTML=`<b>${rs(p.price)}</b>`;
