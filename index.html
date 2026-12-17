@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sorein Beauty | Korean Skincare in Pakistan</title>
-<meta name="description" content="Sorein Beauty brings authentic Korean skincare to Pakistan: Dr. Althea, Anua, Arencia, Medicube and AXIS-Y. Order on WhatsApp or Instagram.">
+<meta name="description" content="Sorein Beauty brings authentic Korean skincare to Pakistan: Dr. Althea, Anua, Arencia, Medicube, AXIS-Y and Biodance. Order on WhatsApp or Instagram.">
 <meta property="og:title" content="Sorein Beauty | Korean Skincare">
 <meta property="og:description" content="Authentic Korean skincare, delivered across Pakistan. Order on WhatsApp or Instagram.">
 <meta property="og:image" content="https://muhammadusman1781.github.io/soreinbeauty/og.jpg">
@@ -216,7 +216,7 @@ footer a{color:var(--bg)}
     <div>
       <div class="kicker fade" style="animation-delay:1.1s">Korean skincare in Pakistan</div>
       <h1 id="h1">Glow the <em>Korean</em> way</h1>
-      <p class="fade" style="animation-delay:1.6s">Authentic best-sellers from Dr. Althea, Anua, Arencia, Medicube and AXIS-Y, picked for real results and delivered to your door.</p>
+      <p class="fade" style="animation-delay:1.6s">Authentic best-sellers from Dr. Althea, Anua, Arencia, Medicube, AXIS-Y and Biodance, picked for real results and delivered to your door.</p>
       <div class="ctas fade" style="animation-delay:1.8s">
         <a class="btn" href="#shop">Shop the collection</a>
         <a class="btn line" href="#contact">Talk to us</a>
@@ -342,7 +342,11 @@ footer a{color:var(--bg)}
     {id:"axis-y-dark-spot-glow-serum", brand:"AXIS-Y", name:"Dark Spot Correcting Glow Serum 50ml", type:"Serum", price:3999, tag:"New",
      desc:"A lightweight brightening serum that fades the look of dark spots and uneven tone for a clear, glowing complexion.",
      pts:["Targets the look of dark spots and pigmentation","Evens out skin tone for a brighter glow","Light, fast-absorbing texture"],
-     img:"https://www.dodoskin.com/cdn/shop/files/serum_01_93b2651d-ad02-4c2a-97b8-41465f842cdd.jpg?v=1783308117&width=900"}
+     img:"https://www.dodoskin.com/cdn/shop/files/serum_01_93b2651d-ad02-4c2a-97b8-41465f842cdd.jpg?v=1783308117&width=900"},
+    {id:"biodance-bio-collagen-real-deep-mask", brand:"Biodance", name:"Bio-Collagen Real Deep Mask (1 sheet)", type:"Mask", price:1150, tag:"Viral",
+     desc:"The viral hydrogel sheet mask. Wear it overnight and it turns clear as skin drinks in the collagen, for plump, glassy skin by morning.",
+     pts:["Hydrogel sheet that melts into the skin","Deep overnight hydration","Wake up to plump, glass-skin glow"],
+     img:"https://www.dodoskin.com/cdn/shop/files/34640da6d40954b623c71aaa835ef616.jpg?v=1754619553&width=900"}
   ];
 
   const $ = s => document.querySelector(s);
@@ -368,7 +372,7 @@ footer a{color:var(--bg)}
   document.querySelectorAll(".orb").forEach((o,i)=>{const p=products[i];o.innerHTML=`<img src="${p.img}" alt="" referrerpolicy="no-referrer">`});
 
   // marquee
-  const words=["Dr. Althea","Anua","Arencia","Medicube","AXIS-Y","100% authentic","Korean skincare"];
+  const words=["Dr. Althea","Anua","Arencia","Medicube","AXIS-Y","Biodance","100% authentic","Korean skincare"];
   $("#mq").innerHTML=[...words,...words,...words,...words].map(w=>`<span>${w}</span>`).join("");
 
   const buyBtns = p => `
