@@ -173,17 +173,18 @@ footer a{color:var(--bg)}
 .modal.open{opacity:1;visibility:visible}
 .sheet{background:var(--bg);border-radius:26px;max-width:880px;width:100%;max-height:90vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);transform:translateY(30px) scale(.97);transition:transform .5s var(--ease)}
 .modal.open .sheet{transform:none}
-.gal{position:relative;background:radial-gradient(circle,#fff,var(--sand));display:flex;flex-direction:column;min-width:0}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:1;flex:none}
-.track::-webkit-scrollbar{display:none}
-.track img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;mix-blend-mode:multiply}
-.nav{position:absolute;top:calc(50% - 50px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(253,249,241,.92);color:var(--brown);font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(92,46,26,.15)}
-.nav.prev{left:12px}.nav.next{right:12px}
-.thumbs{display:flex;gap:8px;padding:12px;overflow-x:auto;justify-content:center}
-.thumbs button{flex:none;width:56px;height:56px;border-radius:12px;border:2px solid transparent;background:#fff;padding:0;overflow:hidden;cursor:pointer;opacity:.6;transition:opacity .3s,border-color .3s}
-.thumbs button.on{border-color:var(--brown);opacity:1}
-.thumbs img{width:100%;height:100%;object-fit:contain}
-.count{position:absolute;bottom:14px;right:14px;z-index:1;background:rgba(61,29,16,.75);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
+.gal{position:relative;background:radial-gradient(circle,#fff,var(--sand));display:flex;flex-direction:column;justify-content:center;min-width:0}
+.gal .gbox{position:relative}
+.gal .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:1;flex:none}
+.gal .track::-webkit-scrollbar{display:none}
+.gal .track img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;mix-blend-mode:multiply}
+.gal .nav{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(253,249,241,.92);color:var(--brown);font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(92,46,26,.15)}
+.gal .prev{left:12px}.gal .next{right:12px}
+.gal .thumbs{display:flex;gap:8px;padding:12px;overflow-x:auto;justify-content:center}
+.gal .thumbs button{flex:none;width:56px;height:56px;border-radius:12px;border:2px solid transparent;background:#fff;padding:0;overflow:hidden;cursor:pointer;opacity:.6;transition:opacity .3s,border-color .3s}
+.gal .thumbs button.on{border-color:var(--brown);opacity:1}
+.gal .thumbs img{width:100%;height:100%;object-fit:contain}
+.card .count{position:absolute;top:14px;right:14px;z-index:1;background:rgba(253,249,241,.92);color:var(--brown);font-weight:500;font-size:12px;padding:4px 10px;border-radius:999px}
 .card .pic .alt{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 .card:hover .pic .alt{opacity:1}
 .sheet .info{padding:36px 32px;display:flex;flex-direction:column;gap:10px;position:relative}
@@ -196,21 +197,26 @@ footer a{color:var(--bg)}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--sand);color:var(--brown);font-size:24px;cursor:pointer}
 .share{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:400 14px Jost,sans-serif;padding:10px 0;text-align:left}
 
-.toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,150%);background:var(--deep);color:var(--bg);padding:14px 22px;border-radius:14px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .5s var(--ease);max-width:calc(100% - 40px);text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--deep);color:var(--bg);padding:14px 22px;border-radius:14px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .5s var(--ease),visibility .5s;max-width:calc(100% - 40px);text-align:center}
+.toast.show{transform:translate(-50%,0);visibility:visible}
 
 @media(max-width:860px){
   .links{display:none}
   .hero .wrap,.band .wrap{grid-template-columns:1fr}
   .hero{text-align:center;padding-top:96px}
   .hero p{margin-inline:auto}
+  .hero .kicker{justify-content:center}
   .hero .ctas{justify-content:center}
   .stage{max-width:380px;order:-1}
   .sheet{grid-template-columns:1fr}
-  .track{max-height:340px}
-  .thumbs{padding:8px}
+  .gal .track{max-height:340px}
+  .gal .thumbs{padding:8px}
+  .sheet{position:relative}
+  .sheet .info{position:static}
+  .x{z-index:2;background:rgba(253,249,241,.95)}
   section.pad{padding:70px 0}
   .quick{transform:none}
+  .scrollcue{display:none}
 }
 @media(max-width:420px){.brand span{display:none}.buy{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.fade{opacity:1;transform:none}.hero h1 .w>span{transform:none}}
@@ -306,7 +312,7 @@ footer a{color:var(--bg)}
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">
-    <div class="gal"><div class="track" id="mTrack"></div><button class="nav prev" id="gPrev" aria-label="Previous photo">&#8249;</button><button class="nav next" id="gNext" aria-label="Next photo">&#8250;</button><div class="thumbs" id="mThumbs"></div></div>
+    <div class="gal"><div class="gbox"><div class="track" id="mTrack"></div><button class="nav prev" id="gPrev" aria-label="Previous photo">&#8249;</button><button class="nav next" id="gNext" aria-label="Next photo">&#8250;</button></div><div class="thumbs" id="mThumbs"></div></div>
     <div class="info">
       <button class="x" id="mClose" aria-label="Close">&times;</button>
       <span class="bn" id="mBrand"></span>
