@@ -173,8 +173,19 @@ footer a{color:var(--bg)}
 .modal.open{opacity:1;visibility:visible}
 .sheet{background:var(--bg);border-radius:26px;max-width:880px;width:100%;max-height:90vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);transform:translateY(30px) scale(.97);transition:transform .5s var(--ease)}
 .modal.open .sheet{transform:none}
-.sheet .pic{background:radial-gradient(circle,#fff,var(--sand));display:grid;place-items:center;min-height:320px}
-.sheet .pic img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.gal{position:relative;background:radial-gradient(circle,#fff,var(--sand));display:flex;flex-direction:column;min-width:0}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:1;flex:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;mix-blend-mode:multiply}
+.nav{position:absolute;top:calc(50% - 50px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(253,249,241,.92);color:var(--brown);font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(92,46,26,.15)}
+.nav.prev{left:12px}.nav.next{right:12px}
+.thumbs{display:flex;gap:8px;padding:12px;overflow-x:auto;justify-content:center}
+.thumbs button{flex:none;width:56px;height:56px;border-radius:12px;border:2px solid transparent;background:#fff;padding:0;overflow:hidden;cursor:pointer;opacity:.6;transition:opacity .3s,border-color .3s}
+.thumbs button.on{border-color:var(--brown);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+.count{position:absolute;bottom:14px;right:14px;z-index:1;background:rgba(61,29,16,.75);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
+.card .pic .alt{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.card:hover .pic .alt{opacity:1}
 .sheet .info{padding:36px 32px;display:flex;flex-direction:column;gap:10px;position:relative}
 .sheet h3{font:400 32px/1.1 "DM Serif Display",serif}
 .sheet ul{margin:4px 0 8px;padding-left:20px;color:var(--muted)}
@@ -193,7 +204,8 @@ footer a{color:var(--bg)}
   .hero .ctas{justify-content:center}
   .stage{max-width:380px;order:-1}
   .sheet{grid-template-columns:1fr}
-  .sheet .pic{min-height:240px;max-height:300px}
+  .track{max-height:340px}
+  .thumbs{padding:8px}
   section.pad{padding:70px 0}
   .quick{transform:none}
 }
@@ -291,7 +303,7 @@ footer a{color:var(--bg)}
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">
-    <div class="pic"><img id="mImg" alt=""></div>
+    <div class="gal"><div class="track" id="mTrack"></div><button class="nav prev" id="gPrev" aria-label="Previous photo">&#8249;</button><button class="nav next" id="gNext" aria-label="Next photo">&#8250;</button><div class="thumbs" id="mThumbs"></div></div>
     <div class="info">
       <button class="x" id="mClose" aria-label="Close">&times;</button>
       <span class="bn" id="mBrand"></span>
@@ -361,6 +373,62 @@ footer a{color:var(--bg)}
      img:"https://www.dodoskin.com/cdn/shop/files/AnuaPDRNHyaluronicAcid100MoisturizingCream60ml.jpg?v=1774333753&width=900"}
   ];
 
+  const GALLERY = {
+    "dr-althea-345-relief-cream": [
+    "https://www.dodoskin.com/cdn/shop/files/4b_9fbae7d4-c09b-4b54-a6b6-cdf45df5d7b5.jpg?v=1734494812&width=900",
+    "https://www.dodoskin.com/cdn/shop/files/4a_b65e3f57-6763-4a9f-bbae-2400e87ac3c5.jpg?v=1734494812&width=900"
+    ],
+    "arencia-rice-mucin-cleanser": [
+    "https://www.littlewonderland.eu/cdn/shop/files/arencia-rice-mucin-cleanser---1.png?v=1791397728&width=900",
+    "https://www.littlewonderland.eu/cdn/shop/files/arencia-rice-mucin-cleanser---2.png?v=1791397728&width=900",
+    "https://www.littlewonderland.eu/cdn/shop/files/arencia-rice-mucin-cleanser---3.png?v=1791397728&width=900"
+    ],
+    "medicube-collagen-night-mask": [
+    "https://medicube.us/cdn/shop/files/1_8eebab8c-2116-446e-a6bb-39bc668f24e9.jpg?v=1767079139&width=900",
+    "https://medicube.us/cdn/shop/files/How_to_use.png?v=1787545490&width=900",
+    "https://medicube.us/cdn/shop/files/05_41687add-a12b-491b-a8b2-273e305da12b.jpg?v=1766713832&width=900",
+    "https://medicube.us/cdn/shop/files/06_68b07fe5-5a64-4ba1-a59d-6faa74a88373.jpg?v=1766713861&width=900"
+    ],
+    "axis-y-dark-spot-glow-serum": [
+    "https://www.axis-y.com/cdn/shop/files/axisy_latam_glow_serum.webp?v=1791271445&width=900",
+    "https://www.axis-y.com/cdn/shop/files/DarkSpotCorrectingGlowSerum_3.png?v=1758523941&width=900",
+    "https://www.axis-y.com/cdn/shop/files/Dark_Spot_Correcting_Glow_Serum_1-1.png?v=1784613223&width=900",
+    "https://www.axis-y.com/cdn/shop/files/Dark_Spot_Correcting_Glow_Serum_HOW_TO_USE.png?v=1784613121&width=900"
+    ],
+    "biodance-bio-collagen-real-deep-mask": [
+    "https://sokoglam.com/cdn/shop/files/Soko-Glam-PDP-Biodance-Bio-Collagen-Real-Deep-Mask-07.png?v=1753978027&width=900",
+    "https://sokoglam.com/cdn/shop/files/Soko-Glam-PDP-Biodance-Bio-Collagen-Real-Deep-Mask-05.png?v=1753978027&width=900",
+    "https://sokoglam.com/cdn/shop/files/Soko-Glam-PDP-Biodance-Bio-Collagen-Real-Deep-Mask-04.png?v=1753978027&width=900"
+    ],
+    "celimax-retinal-shot": [
+    "https://sokoglam.com/cdn/shop/files/Celimax-The-Vita-A-Retinal-Shot-Tightening-Booster.jpg?v=1756881361&width=900",
+    "https://sokoglam.com/cdn/shop/files/Soko-Glam-PDP-Celimax-The-Vita-A-Retinal-Shot-Tightening-Booster-01.png?v=1756866930&width=900",
+    "https://sokoglam.com/cdn/shop/files/Soko-Glam-PDP-Celimax-The-Vita-A-Retinal-Shot-Tightening-Booster-02.png?v=1756866930&width=900",
+    "https://sokoglam.com/cdn/shop/files/Soko-Glam-PDP-Celimax-The-Vita-A-Retinal-Shot-Tightening-Booster-03.png?v=1756866930&width=900"
+    ],
+    "anua-niacinamide-txa-serum": [
+    "https://www.dodoskin.com/cdn/shop/files/Anua-Niacinamide-10-TXA-4-Serum-30ml-2.jpg?v=1749087707&width=900",
+    "https://www.dodoskin.com/cdn/shop/files/Anua-Niacinamide-10-TXA-4-Serum-30ml-3.jpg?v=1749087707&width=900",
+    "https://www.dodoskin.com/cdn/shop/files/Anua-Niacinamide-10-TXA-4-Serum-30ml-4.jpg?v=1749087707&width=900"
+    ],
+    "beauty-of-joseon-relief-sun": [
+    "https://cdn.beautybay.com/images/eoaaqxyywn6o/JOSE0019F_1.jpg_s3.lmb_1ohydb/8c175c91fee1493b5101e73279604923/JOSE0019F_1.jpg?w=900&fm=webp&q=75",
+    "https://cdn.beautybay.com/images/eoaaqxyywn6o/6ukiMHjcJ9Pp5VvMSmxeBc/b20137668e9a57b72dbc38ad312fffa1/Beauty_Of_Josoen-PDP_1.jpg?w=900&fm=webp&q=75",
+    "https://cdn.beautybay.com/images/eoaaqxyywn6o/2ukg1DHn0AIAd4cu2lJI3V/28c9c7e0eb55c8b78223fd0070bb68c9/Beauty_Of_Josoen-PDP__2.jpg?w=900&fm=webp&q=75",
+    "https://cdn.beautybay.com/images/eoaaqxyywn6o/JOSE0019F_2.jpg_s3.lmb_rvbb0g/3ba5c740dabcb3b4121bd24b8a2dfa44/JOSE0019F_2.jpg?w=900&fm=webp&q=75"
+    ],
+    "anua-heartleaf-cleansing-oil": [
+    "https://www.dodoskin.com/cdn/shop/files/Anua_Heartleaf_Pore_Control_Cleansing_Oil_200ml-2.jpg?v=1720697268&width=900",
+    "https://www.dodoskin.com/cdn/shop/files/Anua_Heartleaf_Pore_Control_Cleansing_Oil_200ml-3.jpg?v=1720697268&width=900",
+    "https://www.dodoskin.com/cdn/shop/files/AnuaHeartleafPoreControlCleansingOil200ml-4.jpg?v=1720773299&width=900"
+    ],
+    "anua-pdrn-cream": [
+    "https://lyko.com/globalassets/product-images/anua-pdrn-hyaluronic-acid-100-moisturizing-cream-60ml-3840-129-0060_1.jpg?ref=C88857DFB9&w=900&h=900&mode=max&quality=80&format=jpg",
+    "https://lyko.com/globalassets/product-images/anua-pdrn-hyaluronic-acid-100-moisturizing-cream-60ml-3840-129-0060_2.jpg?ref=E0A79AF0D5&w=900&h=900&mode=max&quality=80&format=jpg"
+    ]
+    };
+  products.forEach(p=>p.imgs=[p.img,...(GALLERY[p.id]||[])]);
+
   const $ = s => document.querySelector(s);
   const rs = n => "Rs " + n.toLocaleString("en-PK");
   const link = p => SITE + "#" + p.id;
@@ -401,7 +469,7 @@ footer a{color:var(--bg)}
       <article class="card rv" id="${p.id}" style="transition-delay:${i*.08}s">
         <span class="tag">${p.tag}</span>
         <div class="pic" data-open="${p.id}" role="button" tabindex="0" aria-label="View ${p.brand} ${p.name}">
-          <img src="${p.img}" alt="${p.brand} ${p.name}" loading="lazy" referrerpolicy="no-referrer"${p.pad?' style="padding:16%"':''}>
+          <img src="${p.img}" alt="${p.brand} ${p.name}" loading="lazy" referrerpolicy="no-referrer"${p.pad?' style="padding:16%"':''}>${p.imgs[1]?`<img class="alt" src="${p.imgs[1]}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}<span class="count">${p.imgs.length} photos</span>
           <span class="quick">Quick view</span>
         </div>
         <div class="body">
@@ -433,7 +501,11 @@ footer a{color:var(--bg)}
   const modal=$("#modal");
   const open = id => {
     const p=products.find(x=>x.id===id); if(!p) return;
-    $("#mImg").src=p.img; $("#mImg").alt=p.brand+" "+p.name; $("#mImg").referrerPolicy="no-referrer"; $("#mImg").style.padding=p.pad?"14%":"";
+    const tr=$("#mTrack");
+    tr.innerHTML=p.imgs.map((u,i)=>`<img src="${u}" alt="${p.brand} ${p.name}, photo ${i+1}" referrerpolicy="no-referrer"${i===0&&p.pad?' style="padding:14%"':''}>`).join("");
+    $("#mThumbs").innerHTML=p.imgs.length>1?p.imgs.map((u,i)=>`<button data-i="${i}" class="${i?"":"on"}" aria-label="Photo ${i+1}"><img src="${u}" alt="" referrerpolicy="no-referrer"></button>`).join(""):"";
+    $("#gPrev").hidden=$("#gNext").hidden=p.imgs.length<2;
+    tr.scrollLeft=0;
     $("#mBrand").textContent=p.brand+" · "+p.type;
     $("#mTitle").textContent=p.name;
     $("#mPrice").innerHTML=`<b>${rs(p.price)}</b>`;
@@ -453,6 +525,16 @@ footer a{color:var(--bg)}
   });
   $("#mClose").addEventListener("click",close);
   modal.addEventListener("click",e=>{if(e.target===modal) close()});
+
+  // gallery
+  const tr=$("#mTrack");
+  const cur=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+  const go=i=>{const n=tr.children.length;i=(i+n)%n;tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"})};
+  $("#gPrev").addEventListener("click",()=>go(cur()-1));
+  $("#gNext").addEventListener("click",()=>go(cur()+1));
+  $("#mThumbs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+  tr.addEventListener("scroll",()=>{const i=cur();document.querySelectorAll("#mThumbs button").forEach((b,j)=>b.classList.toggle("on",i===j))},{passive:true});
+  document.addEventListener("keydown",e=>{if(!modal.classList.contains("open"))return;if(e.key==="ArrowLeft")go(cur()-1);if(e.key==="ArrowRight")go(cur()+1)});
 
   // scroll reveal
   const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.15});
