@@ -188,6 +188,9 @@ footer a{color:var(--bg)}
 .card:hover .pic .alt{opacity:1}
 .sheet .info{padding:36px 32px;display:flex;flex-direction:column;gap:10px;position:relative}
 .sheet h3{font:400 32px/1.1 "DM Serif Display",serif}
+.howto{margin:6px 0 0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brown)}
+.sheet ol.use{margin:6px 0 10px;padding-left:20px;color:var(--muted);font-size:14px}
+.sheet ol.use li{margin-bottom:4px}
 .sheet ul{margin:4px 0 8px;padding-left:20px;color:var(--muted)}
 .sheet .buy{grid-template-columns:1fr}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--sand);color:var(--brown);font-size:24px;cursor:pointer}
@@ -311,6 +314,8 @@ footer a{color:var(--bg)}
       <div class="price" id="mPrice"></div>
       <p id="mDesc" style="margin:0;color:var(--muted)"></p>
       <ul id="mPts"></ul>
+      <h4 class="howto">How to use</h4>
+      <ol id="mUse" class="use"></ol>
       <div class="buy" id="mBuy"></div>
       <button class="share" id="mShare">Copy link to this product</button>
     </div>
@@ -420,6 +425,68 @@ footer a{color:var(--bg)}
     "https://lyko.com/globalassets/product-images/anua-pdrn-hyaluronic-acid-100-moisturizing-cream-60ml-3840-129-0060_2.jpg?ref=E0A79AF0D5&w=900&h=900&mode=max&quality=80&format=jpg"
     ]
     };
+  const HOWTO = {
+    "dr-althea-345-relief-cream": [
+    "Use morning and night as the last step of your routine, after serum.",
+    "Take a small amount and warm it between your fingertips.",
+    "Pat gently over the face and neck until absorbed.",
+    "In the morning, follow with sunscreen."
+    ],
+    "arencia-rice-mucin-cleanser": [
+    "Wet your face with lukewarm water.",
+    "Scoop a small amount with the spatula and rub between wet hands.",
+    "Massage over the face for 30 to 60 seconds, avoiding the eyes.",
+    "Rinse well. Use morning and night, or after an oil cleanser at night."
+    ],
+    "medicube-collagen-night-mask": [
+    "Use at night as the last step of your routine, 2 to 3 times a week.",
+    "Spread an even, thin layer over the whole face.",
+    "Let it dry for 15 to 20 minutes until it forms a film.",
+    "Sleep with it on, then gently peel it off and rinse in the morning."
+    ],
+    "axis-y-dark-spot-glow-serum": [
+    "Use after cleansing and toner, morning and night.",
+    "Apply 2 to 3 drops to the face or directly on dark spots.",
+    "Pat gently until absorbed, then follow with moisturiser.",
+    "Always wear sunscreen in the day while treating dark spots."
+    ],
+    "biodance-bio-collagen-real-deep-mask": [
+    "After cleansing and toner, remove the protective film from the mask.",
+    "Place it on your face with the gel side touching the skin.",
+    "Leave it on for 3 to 4 hours, or overnight, until the sheet turns clear.",
+    "Remove the mask and pat the leftover essence into your skin. No need to rinse."
+    ],
+    "celimax-retinal-shot": [
+    "Use at night only, after cleansing and toner.",
+    "Start 2 to 3 nights a week, then increase slowly as your skin gets used to it.",
+    "Apply 2 to 3 drops over the face, avoiding the eyes and lips, then moisturise.",
+    "Wear sunscreen every morning. Avoid using it with strong acids on the same night."
+    ],
+    "anua-niacinamide-txa-serum": [
+    "Use after cleansing and toner, morning and night.",
+    "Apply 2 to 3 drops over the face.",
+    "Pat gently until absorbed, then follow with moisturiser.",
+    "Use sunscreen in the morning for best results on dark spots."
+    ],
+    "beauty-of-joseon-relief-sun": [
+    "Use in the morning as the last step of your skincare.",
+    "Apply a generous amount, about two finger lengths, to the face and neck.",
+    "Apply 15 minutes before going out in the sun.",
+    "Reapply every 2 to 3 hours when outdoors."
+    ],
+    "anua-heartleaf-cleansing-oil": [
+    "Use as the first cleanse at night, with dry hands on a dry face.",
+    "Massage 2 to 3 pumps over the face to melt makeup and sunscreen.",
+    "Add a little water and massage until it turns milky.",
+    "Rinse well, then follow with a water-based cleanser."
+    ],
+    "anua-pdrn-cream": [
+    "Use morning and night as the last step of your routine.",
+    "Take a pea-sized amount and spread it evenly over the face.",
+    "Pat gently until absorbed.",
+    "In the morning, follow with sunscreen."
+    ]
+    };
   products.forEach(p=>p.imgs=[p.img,...(GALLERY[p.id]||[])]);
 
   const $ = s => document.querySelector(s);
@@ -504,6 +571,7 @@ footer a{color:var(--bg)}
     $("#mPrice").innerHTML=`<b>${rs(p.price)}</b>`;
     $("#mDesc").textContent=p.desc;
     $("#mPts").innerHTML=p.pts.map(x=>`<li>${x}</li>`).join("");
+    $("#mUse").innerHTML=(HOWTO[p.id]||[]).map(x=>`<li>${x}</li>`).join("");
     $("#mBuy").innerHTML=buyBtns(p);
     $("#mShare").onclick=async()=>toast(await copy(link(p))?"Product link copied.":link(p));
     modal.classList.add("open"); document.body.classList.add("lock");
